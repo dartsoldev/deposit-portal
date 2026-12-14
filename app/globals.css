@@ -240,3 +240,114 @@ label.f textarea{resize:vertical;min-height:96px}
 .top nav a.call:hover{border-color:var(--brass);background:var(--brass-soft)}
 @media (max-width:760px){.top nav{display:flex}.top nav a:not(.call){display:none}.brand .wordmark small{display:none}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand .wordmark b{color:var(--ink)}}
+
+/* ===== Landing page redesign: navy hero band with the form in a dark card (Dec 2026) ===== */
+:root{--hero:#0f2a66;--hero-2:#153780;--hero-ink:#ffffff;--hero-soft:rgba(255,255,255,.72);--hero-line:rgba(255,255,255,.14);--hero-field:#1b3a7f;--cta:#dfe9ff}
+/* header: logo image, nav, call pill and a navy "My claim" button */
+.brand .logo{height:46px;width:auto;display:block}
+@media (max-width:640px){.brand .logo{height:38px}}
+.top nav a.login{margin-left:6px;background:var(--navy);color:#fff;font-weight:600;padding:9px 18px;border-radius:999px;white-space:nowrap}
+.top nav a.login:hover{background:var(--navy-2);color:#fff}
+@media (max-width:760px){.top nav a.login{display:inline-block}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .top nav a.login{background:var(--brass);color:#1b1407}}
+/* the band */
+.hero-band{background:var(--hero);color:var(--hero-ink);border-top:1px solid var(--hero-line)}
+.hero-band .hero{grid-template-columns:1fr 1.05fr;gap:48px;padding:48px 16px 0;align-items:start}
+@media (max-width:900px){.hero-band .hero{grid-template-columns:1fr;gap:26px;padding-top:30px}}
+.hero-copy{display:grid;align-content:start;min-width:0}
+.hero-band h1{color:#fff;font-size:clamp(38px,5.4vw,62px);line-height:1.02;font-weight:500;letter-spacing:-.01em;max-width:11ch}
+.hero-band .lead{color:var(--hero-soft);font-size:17px;margin:18px 0 14px;max-width:46ch}
+.trustline{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:17px;color:#fff}
+.trustline b{font-weight:700}
+.flag{width:30px;height:20px;border-radius:2px;flex:none;background:
+  linear-gradient(#b22234 0 7.7%,#fff 7.7% 15.4%,#b22234 15.4% 23.1%,#fff 23.1% 30.8%,#b22234 30.8% 38.5%,#fff 38.5% 46.2%,#b22234 46.2% 53.9%,#fff 53.9% 61.6%,#b22234 61.6% 69.3%,#fff 69.3% 77%,#b22234 77% 84.7%,#fff 84.7% 92.4%,#b22234 92.4%);position:relative;overflow:hidden}
+.flag::after{content:"";position:absolute;left:0;top:0;width:42%;height:54%;background:#3c3b6e}
+.hero-band .points{gap:8px;margin-bottom:6px}
+.hero-band .points li{color:var(--hero-soft);font-size:15.5px}
+.hero-band .points li::before{background:var(--brass-2)}
+.skyline{width:100%;max-width:520px;height:auto;color:rgba(190,210,245,.55);margin-top:18px;display:block}
+@media (max-width:900px){.skyline{display:none}}
+/* the dark form card */
+.card.dark{background:rgba(255,255,255,.06);border:1px solid var(--hero-line);border-radius:16px;padding:30px 30px 26px;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.25);backdrop-filter:blur(4px);margin-bottom:48px}
+@media (max-width:640px){.card.dark{padding:22px 18px;margin-bottom:28px}}
+.card.dark h2{color:#fff;font-size:34px;font-weight:500;letter-spacing:-.01em;margin-bottom:6px}
+.card.dark .sub{color:var(--hero-soft);font-size:15.5px;margin-bottom:18px}
+.card.dark label.f{color:#fff}
+.card.dark label.f input,.card.dark label.f select{background:var(--hero-field);border:1.5px solid rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:15px 16px;font-size:16px}
+.card.dark label.f input::placeholder{color:rgba(255,255,255,.62)}
+.card.dark label.f input:hover,.card.dark label.f select:hover{border-color:rgba(255,255,255,.3)}
+.card.dark label.f input:focus,.card.dark label.f select:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18);outline:none}
+.card.dark label.f select option{color:#111;background:#fff}
+.card.dark .consent{color:var(--hero-soft);font-size:12.5px;line-height:1.45}
+.card.dark .consent input{accent-color:#fff;width:16px;height:16px;flex:none}
+.card.dark .btn.cta{background:var(--cta);color:var(--hero);font-size:17px;font-weight:700;padding:15px 18px;border-radius:10px;transition:transform .12s,background .15s}
+.card.dark .btn.cta:hover{background:#fff;transform:translateY(-1px)}
+.card.dark .btn.cta:disabled{transform:none;background:var(--cta);opacity:.55}
+.card.dark .btn.ghost{color:#fff;border-color:rgba(255,255,255,.25)}
+.card.dark .btn.ghost:hover{background:rgba(255,255,255,.08)}
+.card.dark .fine{color:rgba(255,255,255,.6)}
+.card.dark .fine a{color:#fff;font-weight:600}
+.card.dark .err{background:rgba(255,255,255,.95);color:var(--crit)}
+.card.dark .code input{letter-spacing:.45em;font-size:28px;text-align:center}
+.firmblock{display:grid;gap:2px;margin-top:4px;padding-top:14px;border-top:1px solid var(--hero-line);font-size:13px;color:var(--hero-soft)}
+.firmblock small{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.firmblock b{color:#fff;font-weight:600}
+.fine.already{margin-top:4px}
+/* the sections below the band */
+.band{padding:44px 0}
+.band:first-of-type{border-top:0}
+.band h2{font-size:32px}
+.steps div{padding:20px;border-radius:14px;box-shadow:0 1px 2px rgba(18,26,43,.04)}
+.steps b{color:var(--brass);font-size:34px}
+.faq details{padding:14px 0}
+.faq summary{font-size:17px}
+.faq summary::marker{color:var(--brass)}
+/* header on navy, so the white-and-gold logo reads; same color as the hero band below it */
+.top{background:var(--hero);border-bottom:0;border-top:3px solid var(--brass)}
+.top-in{padding:14px 16px}
+.brand .logo{height:50px}
+@media (max-width:640px){.brand .logo{height:40px}}
+.brand .wordmark b{color:#fff}.brand .wordmark small{color:var(--hero-soft)}
+.top nav a{color:rgba(255,255,255,.85);font-weight:500;letter-spacing:.01em}
+.top nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.top nav a.call{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff}
+.top nav a.call:hover{border-color:var(--brass-2);background:rgba(255,255,255,.14)}
+.top nav a.login{background:var(--cta);color:var(--hero)}
+.top nav a.login:hover{background:#fff;color:var(--hero)}
+.hero-band{border-top:0}
+/* the code step: resend link, text-style Go back; and the one-card pages (sign in, verify) on the navy band */
+.resend{margin:-4px 0 0;font-size:14px;color:var(--hero-soft);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.resend em{font-style:normal;color:#fff}
+.linkbtn{background:none;border:0;padding:0;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn.back{justify-self:center;text-decoration:none;font-weight:500;color:var(--hero-soft);padding:4px}
+.linkbtn.back:hover{color:#fff}
+.card.dark .form{gap:14px}
+.card.dark .code input{letter-spacing:.08em;font-size:17px;text-align:left;font-family:var(--f-body)}
+.card.dark .code input::placeholder{letter-spacing:0}
+.hero-band.single{display:grid;place-items:start center;min-height:calc(100vh - 80px);padding:48px 16px 60px}
+.hero-band.single .card.dark{width:100%;max-width:560px;margin-bottom:0}
+.hero-band.single .btn.ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+.hero-band.single .newhere{border-top-color:var(--hero-line);color:var(--hero-soft)}
+.hero-band.single .actions-row .btn.ghost{color:#fff}
+.hero-band.single .sub b{color:#fff}
+.card.dark label.f{font-size:13px;font-weight:600;color:var(--hero-soft)}
+/* sign-in and verify: one card on the light page background, matching the portal pages */
+.single-page{display:grid;justify-items:center;align-content:start;min-height:calc(100vh - 80px);padding:40px 16px 60px;background:var(--bg)}
+.single-page .card{width:100%;max-width:560px;padding:32px}
+@media (max-width:640px){.single-page .card{padding:22px 18px}}
+.single-page .card h2{font-size:30px}
+.single-page .sub{font-size:15.5px}
+.single-page label.f input{padding:14px 16px;font-size:16px}
+.single-page .btn.cta{background:var(--navy);color:#fff;font-size:16.5px;font-weight:700;padding:14px 18px}
+.single-page .btn.cta:hover{background:var(--navy-2)}
+.single-page .resend{color:var(--muted)}
+.single-page .resend em{color:var(--ok)}
+.single-page .linkbtn{color:var(--navy)}
+.single-page .linkbtn.back{color:var(--ink-2)}
+.single-page .linkbtn.back:hover{color:var(--navy)}
+.single-page .code input{letter-spacing:.08em;font-size:17px;text-align:left;font-family:var(--f-body)}
+.single-page .code input::placeholder{letter-spacing:0}
+.single-page .firmblock{border-top-color:var(--line);color:var(--ink-2)}
+.single-page .firmblock small{color:var(--muted)}
+.single-page .firmblock b{color:var(--ink)}
+.single-page .fine a{color:var(--navy);font-weight:600}

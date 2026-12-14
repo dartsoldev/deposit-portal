@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 import { api, setToken } from "@/lib/api";
+import CodeStep, { FIRMS } from "@/components/CodeStep";
 
 type Stage = "form" | "code";
 
@@ -28,6 +29,11 @@ export default function Landing() {
     } catch (x) { setErr((x as Error).message); } finally { setBusy(false); }
   }
 
+  async function resend() {
+    setErr("");
+    try { await api("/api/deposit/start", f); } catch (x) { setErr((x as Error).message); }
+  }
+
   async function verify(e: React.FormEvent) {
     e.preventDefault();
     setErr(""); setBusy(true);
@@ -38,67 +44,67 @@ export default function Landing() {
     } catch (x) { setErr((x as Error).message); setBusy(false); }
   }
 
-  return (
-    <main className="wrap">
-      <section className="hero">
-        <div>
-          <h1>Your landlord kept your security deposit. New York law says they can&rsquo;t.</h1>
-          <p className="lead">
-            If your deposit wasn&rsquo;t returned within 14 days of moving out, with an itemized list of any deductions,
-            the landlord may have forfeited the right to keep any of it. An attorney at Aravana Law reviews your claim and
-            sends the demand letter. No fee unless you recover.
-          </p>
-          <ul className="points">
-            <li>Takes about 5 minutes. Tell us about the lease, the move-out and the deposit.</li>
-            <li>A licensed New York or New Jersey attorney reviews every claim before anything is sent.</li>
-            <li>Formal demand letter by certified mail, on the firm&rsquo;s letterhead.</li>
-            <li>Contingency fee only: nothing is owed if nothing is recovered.</li>
-          </ul>
-          <p className="trust">Naljian Law Firm PLLC d/b/a Aravana Law · Admitted in New York and New Jersey</p>
-        </div>
+  const firm = FIRMS[f.state === "NJ" ? "NJ" : "NY"];
 
-        <div className="card">
-          {stage === "form" ? (
-            <form className="form" onSubmit={start}>
-              <h2>Start your claim</h2>
-              <p className="sub">We&rsquo;ll text you a code to confirm your phone, then open your claim form.</p>
-              <div className="row2">
-                <label className="f">First name<input required value={f.firstName} onChange={set("firstName")} autoComplete="given-name" /></label>
-                <label className="f">Last name<input required value={f.lastName} onChange={set("lastName")} autoComplete="family-name" /></label>
-              </div>
-              <div className="row2">
-                <label className="f">Mobile phone<input required type="tel" inputMode="tel" placeholder="(212) 555-0100" value={f.phone} onChange={set("phone")} autoComplete="tel" /></label>
-                <label className="f">ZIP code<input required inputMode="numeric" value={f.zip} onChange={set("zip")} autoComplete="postal-code" /></label>
-              </div>
-              <label className="f">Email<input required type="email" value={f.email} onChange={set("email")} autoComplete="email" /></label>
-              <label className="f">Where was the apartment?
-                <select value={f.state} onChange={set("state")}><option value="NY">New York</option><option value="NJ">New Jersey</option></select>
-              </label>
-              <label className="consent">
-                <input type="checkbox" checked={f.consent} onChange={set("consent")} />
-                <span>I agree to receive text messages from Aravana Law about my claim, including a one-time verification code. Message and data rates may apply. Reply STOP to unsubscribe.</span>
-              </label>
-              {err && <div className="err">{err}</div>}
-              <button className="btn" disabled={busy}>{busy ? "Sending your code…" : "Text me a code"}</button>
-              <p className="fine">Sending this form does not hire an attorney or file anything. The firm confirms it can take your matter before you sign.</p>
-              <p className="fine">Already started? <a href="/signin">Sign in with your phone</a>.</p>
-            </form>
-          ) : (
-            <form className="form" onSubmit={verify}>
-              <h2>Enter your code</h2>
-              <p className="sub">We texted a 6-digit code to the number ending in {ending}.</p>
-              <label className="f code">Verification code
-                <input required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} autoFocus />
-              </label>
-              {err && <div className="err">{err}</div>}
-              <button className="btn" disabled={busy || code.length !== 6}>{busy ? "Checking…" : "Continue"}</button>
-              <button type="button" className="btn ghost" onClick={() => { setStage("form"); setCode(""); setErr(""); }}>Go back</button>
-              <p className="fine">The code works for 10 minutes. Didn&rsquo;t get it? Go back and send the form again.</p>
-            </form>
-          )}
+  return (
+    <main>
+      <section className="hero-band">
+        <div className="wrap hero">
+          <div className="hero-copy">
+            <h1>Let&rsquo;s get your {f.state === "NJ" ? "New Jersey" : "New York"} security deposit back.</h1>
+            <p className="lead">
+              Your landlord had a legal deadline to return the deposit with an itemized list of deductions. If they missed it,
+              they may have forfeited the right to keep any of it. An attorney at Aravana Law reviews your claim and sends the demand letter.
+            </p>
+            <p className="trustline"><span className="flag" aria-hidden="true" /> Licensed in <b>New York</b> and <b>New Jersey</b> · No fee unless you recover</p>
+            <ul className="points">
+              <li>About 5 minutes. Tell us about the lease, the move-out and the deposit.</li>
+              <li>A licensed attorney reviews every claim before anything is sent.</li>
+              <li>Formal demand letter by certified mail, on the firm&rsquo;s letterhead.</li>
+            </ul>
+            <Skyline />
+          </div>
+
+          <div className="card dark">
+            {stage === "form" ? (
+              <form className="form" onSubmit={start}>
+                <h2>Start your claim.</h2>
+                <p className="sub">Tell us who you are. We&rsquo;ll text you a code to confirm your phone, then open your claim form.</p>
+                <div className="row2">
+                  <label className="f"><span className="sr">First name</span><input required placeholder="First Name" value={f.firstName} onChange={set("firstName")} autoComplete="given-name" /></label>
+                  <label className="f"><span className="sr">Last name</span><input required placeholder="Last Name" value={f.lastName} onChange={set("lastName")} autoComplete="family-name" /></label>
+                </div>
+                <div className="row2">
+                  <label className="f"><span className="sr">Mobile phone</span><input required type="tel" inputMode="tel" placeholder="Phone Number" value={f.phone} onChange={set("phone")} autoComplete="tel" /></label>
+                  <label className="f"><span className="sr">ZIP code</span><input required inputMode="numeric" placeholder="ZIP Code" value={f.zip} onChange={set("zip")} autoComplete="postal-code" /></label>
+                </div>
+                <label className="f"><span className="sr">Email</span><input required type="email" placeholder="Email Address" value={f.email} onChange={set("email")} autoComplete="email" /></label>
+                <label className="f">Where was the apartment?
+                  <select value={f.state} onChange={set("state")}><option value="NY">New York</option><option value="NJ">New Jersey</option></select>
+                </label>
+                <label className="consent">
+                  <input type="checkbox" required checked={f.consent} onChange={set("consent")} />
+                  <span>I agree to receive text messages from Aravana Law for purposes related to my claim, including a one-time verification code. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe.</span>
+                </label>
+                {err && <div className="err">{err}</div>}
+                <button className="btn cta" disabled={busy}>{busy ? "Sending your code…" : "Start my claim"}</button>
+                <p className="fine">The firm will confirm it can take your matter before you sign anything. Sending this form does not hire an attorney or file a case.</p>
+                <div className="firmblock">
+                  <small>{firm.title}</small>
+                  <b>{firm.name}</b>
+                  <span>{firm.addr}</span>
+                </div>
+                <p className="fine already">Already started? <a href="/signin">Sign in with your phone</a></p>
+              </form>
+            ) : (
+              <CodeStep ending={ending} code={code} setCode={setCode} busy={busy} err={err} onSubmit={verify}
+                onBack={() => { setStage("form"); setCode(""); setErr(""); }} onResend={resend} firm={firm} />
+            )}
+          </div>
         </div>
       </section>
 
+      <div className="wrap">
       <section className="band" id="how">
         <h2>How it works</h2>
         <div className="steps">
@@ -116,6 +122,27 @@ export default function Landing() {
         <details><summary>Is my information safe?</summary><p>Your details go only to the law firm. They are used to prepare your claim and are not sold or shared with advertisers.</p></details>
         <details><summary>I moved out a while ago. Is it too late?</summary><p>Usually not. The attorney checks the timing as part of the review. The sooner you start, the simpler it is.</p></details>
       </section>
+      </div>
     </main>
+  );
+}
+
+// A simple line-art skyline under the headline. Decorative only.
+function Skyline() {
+  return (
+    <svg className="skyline" viewBox="0 0 520 150" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+      <path d="M0 150h520" />
+      <path d="M20 150V92h34v58M27 100h8v8h-8zM39 100h8v8h-8zM27 116h8v8h-8zM39 116h8v8h-8zM27 132h8v8h-8zM39 132h8v8h-8z" />
+      <path d="M66 150V60l16-14 16 14v90M74 72h8v8h-8zM90 72h8v8h-8zM74 88h8v8h-8zM90 88h8v8h-8zM74 104h8v8h-8zM90 104h8v8h-8zM74 120h8v8h-8zM90 120h8v8h-8zM74 136h8v8h-8zM90 136h8v8h-8z" />
+      <path d="M112 150V110h26v40M118 118h6v6h-6zM128 118h6v6h-6zM118 130h6v6h-6zM128 130h6v6h-6z" />
+      <path d="M160 150V30h44v120M160 30l22-18 22 18M171 40h8v9h-8zM185 40h8v9h-8zM171 56h8v9h-8zM185 56h8v9h-8zM171 72h8v9h-8zM185 72h8v9h-8zM171 88h8v9h-8zM185 88h8v9h-8zM171 104h8v9h-8zM185 104h8v9h-8zM171 120h8v9h-8zM185 120h8v9h-8zM171 136h8v9h-8zM185 136h8v9h-8z" />
+      <path d="M216 150V84h30v66M222 92h6v7h-6zM232 92h6v7h-6zM222 106h6v7h-6zM232 106h6v7h-6zM222 120h6v7h-6zM232 120h6v7h-6zM222 134h6v7h-6zM232 134h6v7h-6z" />
+      <path d="M258 150V52h36v98M276 52V36M270 42h12M266 62h7v8h-7zM279 62h7v8h-7zM266 78h7v8h-7zM279 78h7v8h-7zM266 94h7v8h-7zM279 94h7v8h-7zM266 110h7v8h-7zM279 110h7v8h-7zM266 126h7v8h-7zM279 126h7v8h-7z" />
+      <path d="M306 150V100h28v50M312 108h6v7h-6zM322 108h6v7h-6zM312 122h6v7h-6zM322 122h6v7h-6zM312 136h6v7h-6zM322 136h6v7h-6z" />
+      <path d="M346 150V70h40v80M352 80h9v9h-9zM367 80h9v9h-9zM352 96h9v9h-9zM367 96h9v9h-9zM352 112h9v9h-9zM367 112h9v9h-9zM352 128h9v9h-9zM367 128h9v9h-9z" />
+      <path d="M398 150V116h24v34M404 124h5v6h-5zM413 124h5v6h-5zM404 136h5v6h-5zM413 136h5v6h-5z" />
+      <path d="M434 150V88h32v62M440 96h7v8h-7zM452 96h7v8h-7zM440 112h7v8h-7zM452 112h7v8h-7zM440 128h7v8h-7zM452 128h7v8h-7z" />
+      <path d="M478 150V120h22v30M484 128h5v6h-5zM493 128h5v6h-5zM484 140h5v6h-5zM493 140h5v6h-5z" />
+    </svg>
   );
 }
