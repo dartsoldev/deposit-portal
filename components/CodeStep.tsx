@@ -67,6 +67,6 @@ export default function CodeStep({ ending, code, setCode, busy, err, onSubmit, o
 }
 
 export const FIRMS = {
-  NY: { title: "New York responsible firm", name: "Naljian Law Firm PLLC d/b/a Aravana Law", addr: "11 Park Place, 3rd Floor, New York, NY 10007" },
-  NJ: { title: "New Jersey responsible firm", name: "Naljian Law Firm LLC d/b/a Aravana Law", addr: "174 Route 17 North, Suite 201, Rochelle Park, NJ 07662" },
+  NY: { title: "New York responsible firm", name: "Naljian Law Firm PLLC", addr: "11 Park Place, 3rd Floor, New York, NY 10007" },
+  NJ: { title: "New Jersey responsible firm", name: "Naljian Law Firm LLC", addr: "174 Route 17 North, Suite 201, Rochelle Park, NJ 07662" },
 };

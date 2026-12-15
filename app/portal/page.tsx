@@ -218,8 +218,9 @@ export default function Portal() {
                 <textarea rows={4} value={c.notes} onChange={set("notes")} placeholder="Anything else your attorney should know? For example: I texted the landlord on 9/15 and got no reply." />
               </label>
 
-              <div className="actions">
-                <button className="btn" disabled={!!busy}>{busy === "submit" ? "Sending…" : submitted ? "Send correction" : "Submit for attorney review"}</button>
+              <div className="actions submitrow">
+                {busy === "submit" && <span className="sending"><span className="spinner small" aria-hidden="true" />Submitting your claim… please wait</span>}
+                <button className="btn cta big" disabled={!!busy}>{busy === "submit" ? "Submitting…" : submitted ? "Send correction" : "Submit for attorney review"}</button>
               </div>
             </form>
           ) : (

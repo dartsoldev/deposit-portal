@@ -32,8 +32,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
         {children}
         <footer className="foot">
-          <p><b>Attorney Advertising.</b> Naljian Law Firm PLLC d/b/a Aravana Law, 11 Park Place, 3rd Floor, New York, NY 10007 (New York) · Naljian Law Firm LLC d/b/a Aravana Law, 174 Route 17 North, Suite 201, Rochelle Park, NJ 07662 (New Jersey). Prior results do not guarantee a similar outcome.</p>
-          <p>Sending this form does not create an attorney-client relationship. The firm confirms it can take your matter before you sign anything.</p>
+          <div className="foot-in">
+            <div className="foot-brand">
+              <b>Aravana Law</b>
+              <span>Security deposit recovery for New York and New Jersey tenants</span>
+              <a href="tel:+13324568567">(332) 456-8567</a>
+              <a href="mailto:ara@aravanalaw.com">ara@aravanalaw.com</a>
+            </div>
+            <div className="foot-office">
+              <small>New York office</small>
+              <b>Naljian Law Firm PLLC</b>
+              <span>11 Park Place, 3rd Floor<br />New York, NY 10007</span>
+            </div>
+            <div className="foot-office">
+              <small>New Jersey office</small>
+              <b>Naljian Law Firm LLC</b>
+              <span>174 Route 17 North, Suite 201<br />Rochelle Park, NJ 07662</span>
+            </div>
+          </div>
+          <p className="foot-legal">
+            Attorney Advertising. Aravana Law is the trade name of Naljian Law Firm PLLC (New York) and Naljian Law Firm LLC (New Jersey).
+            Prior results do not guarantee a similar outcome. Sending a form on this site does not create an attorney-client relationship;
+            the firm confirms it can take your matter before you sign anything.
+          </p>
         </footer>
       </body>
     </html>
