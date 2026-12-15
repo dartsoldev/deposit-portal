@@ -55,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Prior results do not guarantee a similar outcome. Sending a form on this site does not create an attorney-client relationship;
             the firm confirms it can take your matter before you sign anything.
           </p>
+          <p className="foot-credit">&copy; {new Date().getFullYear()} Aravana Law &middot; Website by <a href="https://www.dartsol.com/" target="_blank" rel="noopener">DartSol</a></p>
         </footer>
       </body>
     </html>
