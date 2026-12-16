@@ -5,6 +5,8 @@
 import { useState } from "react";
 import { api, setToken } from "@/lib/api";
 import CodeStep, { FIRMS } from "@/components/CodeStep";
+import JsonLd from "@/components/JsonLd";
+import { ARTICLES, FAQ_HOME, SITE } from "@/lib/content";
 
 type Stage = "form" | "code";
 
@@ -48,6 +50,15 @@ export default function Landing() {
 
   return (
     <main>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "LegalService", name: "Aravana Law", url: SITE,
+        description: "Security deposit recovery for New York and New Jersey tenants. An attorney reviews the claim and sends the demand letter. No fee unless you recover.",
+        telephone: "+1-332-456-8567", email: "ara@aravanalaw.com", priceRange: "Contingency fee",
+        areaServed: [{ "@type": "State", name: "New York" }, { "@type": "State", name: "New Jersey" }],
+        address: [
+          { "@type": "PostalAddress", streetAddress: "11 Park Place, 3rd Floor", addressLocality: "New York", addressRegion: "NY", postalCode: "10007", addressCountry: "US" },
+          { "@type": "PostalAddress", streetAddress: "174 Route 17 North, Suite 201", addressLocality: "Rochelle Park", addressRegion: "NJ", postalCode: "07662", addressCountry: "US" },
+        ],
+        founder: { "@type": "Person", name: "Ara Naljian", jobTitle: "Attorney" } }} />
       <section className="hero-band">
         <div className="wrap hero">
           <div className="hero-copy">
@@ -106,21 +117,57 @@ export default function Landing() {
 
       <div className="wrap">
       <section className="band" id="how">
-        <h2>How it works</h2>
+        <p className="eyebrow">How it works</p>
+        <h2>Four steps. Most take minutes.</h2>
         <div className="steps">
-          <div><b>1</b>Tell us about the lease, the move-out date and the deposit. Upload the lease if you have it.</div>
-          <div><b>2</b>Review and sign the limited-scope retainer online. It covers the demand and negotiation only.</div>
-          <div><b>3</b>An attorney reviews your claim and sends a formal demand letter to the landlord by certified mail.</div>
-          <div><b>4</b>The landlord has a set number of days to pay. Recovered money is paid to the firm&rsquo;s trust account, then to you minus the fee.</div>
+          <div><b>1</b><strong>Tell us what happened</strong>Lease, move-out date, deposit amount. Upload the lease if you have it.</div>
+          <div><b>2</b><strong>Sign online</strong>Review and sign the limited-scope retainer. It covers the demand and negotiation only.</div>
+          <div><b>3</b><strong>Attorney sends the demand</strong>A formal letter on the firm&rsquo;s letterhead, by certified mail, citing the statute.</div>
+          <div><b>4</b><strong>Landlord pays</strong>Recovered money goes to the firm&rsquo;s trust account, then to you minus the fee.</div>
+        </div>
+      </section>
+
+      <section className="band why">
+        <p className="eyebrow">Why Aravana Law</p>
+        <h2>A real law firm, not a form generator.</h2>
+        <div className="why-grid">
+          <div><h3>Licensed in both states</h3><p>Attorney Ara Naljian is admitted in New York and New Jersey, with offices in Manhattan and Rochelle Park. The demand letter comes from a lawyer who can follow through.</p></div>
+          <div><h3>The law is on your side</h3><p>New York landlords forfeit the deposit after 14 days without an itemized statement. New Jersey courts award double the amount withheld. A letter that cites the statute gets paid.</p></div>
+          <div><h3>Nothing upfront</h3><p>The fee is a percentage of what is recovered, written in the retainer before you sign. If nothing comes back, you owe nothing.</p></div>
+        </div>
+      </section>
+
+      <section className="band resources-home">
+        <div className="band-head">
+          <div><p className="eyebrow">Resources</p><h2>Know your rights before you call.</h2></div>
+          <a className="more-link" href="/resources">All guides &rarr;</a>
+        </div>
+        <div className="article-grid">
+          {ARTICLES.slice(0, 3).map((a) => (
+            <a key={a.slug} className="article-card" href={`/resources/${a.slug}`}>
+              <span className="tag">{a.state}</span>
+              <h3>{a.title}</h3>
+              <p>{a.description}</p>
+              <small>{a.minutes} min read</small>
+            </a>
+          ))}
         </div>
       </section>
 
       <section className="band faq" id="faq">
-        <h2>Questions</h2>
-        <details><summary>What does it cost?</summary><p>A contingency fee, a percentage of what is recovered, set out in the retainer you sign. If nothing is recovered, you owe nothing.</p></details>
-        <details><summary>What if the landlord still refuses?</summary><p>The retainer covers the demand letter and negotiation. If the landlord does not pay, the attorney explains your options, including small claims court, and you decide what to do next.</p></details>
-        <details><summary>Is my information safe?</summary><p>Your details go only to the law firm. They are used to prepare your claim and are not sold or shared with advertisers.</p></details>
-        <details><summary>I moved out a while ago. Is it too late?</summary><p>Usually not. The attorney checks the timing as part of the review. The sooner you start, the simpler it is.</p></details>
+        <div className="band-head">
+          <div><p className="eyebrow">Common questions</p><h2>Questions tenants ask us.</h2></div>
+          <a className="more-link" href="/faq">All questions &rarr;</a>
+        </div>
+        {FAQ_HOME.map((f) => <details key={f.q} className="faq-item"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </section>
+
+      <section className="cta-band">
+        <div>
+          <h2>Ready when you are.</h2>
+          <p>Start your claim in about five minutes. An attorney reviews it within one business day.</p>
+        </div>
+        <a className="btn cta big" href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Start my claim</a>
       </section>
       </div>
     </main>

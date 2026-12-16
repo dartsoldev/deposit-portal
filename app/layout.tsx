@@ -1,10 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Logo from "@/components/Logo";
+import { SITE, PHONE, PHONE_TEL, EMAIL } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Get your security deposit back | Aravana Law",
-  description: "New York and New Jersey tenants: an attorney reviews your deposit claim and sends the demand letter. No fee unless you recover.",
+  metadataBase: new URL(SITE),
+  title: { default: "Get your security deposit back | Aravana Law", template: "%s | Aravana Law" },
+  description: "New York and New Jersey tenants: an attorney reviews your security deposit claim and sends the demand letter. No fee unless you recover.",
+  applicationName: "Aravana Law",
+  openGraph: { type: "website", siteName: "Aravana Law", locale: "en_US", url: SITE },
+  twitter: { card: "summary" },
+  alternates: { canonical: "/" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
@@ -24,8 +30,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="top-in">
             <Logo />
             <nav>
-              <a href="/#how">How it works</a><a href="/#faq">FAQ</a>
-              <a className="call" href="tel:+13324568567"><span aria-hidden="true">☏</span> (332) 456-8567</a>
+              <a href="/#how">How it works</a><a href="/faq">FAQ</a><a href="/resources">Resources</a>
+              <a className="call" href={`tel:${PHONE_TEL}`}><span aria-hidden="true">☏</span> {PHONE}</a>
               <a className="login" href="/signin">My claim</a>
             </nav>
           </div>
@@ -36,8 +42,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="foot-brand">
               <b>Aravana Law</b>
               <span>Security deposit recovery for New York and New Jersey tenants</span>
-              <a href="tel:+13324568567">(332) 456-8567</a>
-              <a href="mailto:ara@aravanalaw.com">ara@aravanalaw.com</a>
+              <a href={`tel:${PHONE_TEL}`}>{PHONE}</a>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <a href="https://www.aravanalaw.com" target="_blank" rel="noopener">aravanalaw.com</a>
+            </div>
+            <div className="foot-links">
+              <small>Site</small>
+              <a href="/#how">How it works</a>
+              <a href="/faq">Questions</a>
+              <a href="/resources">Resources</a>
+              <a href="/">Start a claim</a>
+              <a href="/signin">My claim</a>
             </div>
             <div className="foot-office">
               <small>New York office</small>
