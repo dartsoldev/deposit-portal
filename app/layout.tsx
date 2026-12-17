@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav>
               <a href="/#how">How it works</a><a href="/faq">FAQ</a><a href="/resources">Resources</a>
               <a className="call" href={`tel:${PHONE_TEL}`}><span aria-hidden="true">☏</span> {PHONE}</a>
-              <a className="login" href="/signin">My claim</a>
+              <a className="login" href="/signin">My portal</a>
             </nav>
           </div>
         </header>
@@ -52,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/faq">Questions</a>
               <a href="/resources">Resources</a>
               <a href="/">Start a claim</a>
-              <a href="/signin">My claim</a>
+              <a href="/signin">My portal</a>
             </div>
             <div className="foot-office">
               <small>New York office</small>
